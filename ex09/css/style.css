@@ -127,39 +127,6 @@ body {
     color: var(--primary);
 }
 
-.site-footer {
-    max-width: 860px;
-    margin: 16px auto 0;
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.site-footer p {
-    margin: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --page-bg: #121820;
-        --card-bg: #1a2433;
-        --text: #e6edf6;
-        --muted: #9fb0c6;
-        --line: #2a3a52;
-        --chip-bg: #22344f;
-    }
-
-    .content h2,
-    .links a,
-    .skills li {
-        color: #6fb1ff;
-    }
-
-    .skills li {
-        border-color: #6fb1ff;
-    }
-}
-
 @media (max-width: 700px) {
     .cv-card {
         grid-template-columns: 1fr;

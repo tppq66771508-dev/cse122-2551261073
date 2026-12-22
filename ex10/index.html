@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ với chúng tôi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <article class="the-form">
+            <header>
+                <h1>Liên hệ với chúng tôi</h1>
+                <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+            </header>
+
+            <form action="#" method="get">
+                <div class="dong-2-cot">
+                    <div class="field">
+                        <label for="fullname">Họ và tên</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn An" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="dong-2-cot">
+                    <div class="field">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0987 654 321" autocomplete="tel" pattern="[0-9 +]{9,15}">
+                    </div>
+                    <div class="field">
+                        <label for="topic">Chủ đề</label>
+                        <select id="topic" name="topic">
+                            <option value="course">Hỏi về khoá học</option>
+                            <option value="support">Hỗ trợ kỹ thuật</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="message">Nội dung</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung bạn muốn gửi…" required></textarea>
+                </div>
+
+                <div class="consent">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">Tôi đồng ý nhận email phản hồi.</label>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn btn-primary">Gửi liên hệ</button>
+                    <button type="reset" class="btn btn-secondary">Nhập lại</button>
+                </div>
+            </form>
+        </article>
+    </main>
+</body>
+</html>
