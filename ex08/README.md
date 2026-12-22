@@ -61,9 +61,9 @@ Trang web hoàn thành với các chức năng và đặc điểm:
 
 ## 6. Thông tin sinh viên
 
-- **Họ và tên:** [điền họ tên]
+- **Họ và tên: Tạ Phùng Phú Quang
 - **Mã sinh viên:** 2551261073
-- **Lớp:** [điền lớp]
+- **Lớp: 67TTNT2
 - **Môn học:** CSE122
 
 ## 7. Ghi chú
