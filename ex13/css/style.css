@@ -1,0 +1,69 @@
+:root {
+    --led-bg: #000000;
+    --red: #c62828;
+    --page-bg: #f1f3f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 16px;
+    background: var(--page-bg);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.khung-bai {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Khung đồng hồ LED */
+.dong-ho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 14px;
+    background: var(--led-bg);
+    border-radius: 8px;
+}
+
+.dong-ho img {
+    height: 52px;
+    width: 37px;
+    object-fit: contain;
+}
+
+.dong-ho img[src$="haicham.gif"] {
+    width: auto;
+}
+
+/* Khung lời chào */
+.chao {
+    margin: 24px auto 0;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 24px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    color: var(--red);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 22px;
+    font-style: italic;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .dong-ho img {
+        height: 40px;
+        width: 28px;
+    }
+
+    .chao {
+        font-size: 18px;
+    }
+}
