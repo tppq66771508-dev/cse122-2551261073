@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+    <svg class="svg-loc" aria-hidden="true">
+        <defs>
+            <filter id="song">
+                <feTurbulence type="turbulence" baseFrequency="0.03 0.08" numOctaves="2" result="nhieu" />
+                <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="14" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="phong-thi-nghiem">
+        <h1 class="sr-only">Phòng thí nghiệm hiệu ứng ảnh với CSS3 và SVG Filter</h1>
+
+        <input type="radio" name="hieu-ung" id="fx-gray" class="sr-only" checked>
+        <input type="radio" name="hieu-ung" id="fx-xray" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-invert" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-fliph" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-flipv" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-glow" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-shadow" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-bold-shadow" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-dropshadow" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-blur" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-wave" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-mask" class="sr-only">
+        <input type="radio" name="hieu-ung" id="fx-alpha" class="sr-only">
+
+        <figure class="khung-anh">
+            <img src="images/hoahong.gif" width="364" height="364" alt="Hoa hồng">
+            <figcaption class="chu-anh-kim">Special For You</figcaption>
+        </figure>
+
+        <div class="thanh-nut" role="group" aria-label="Chọn 13 hiệu ứng ảnh">
+            <label for="fx-gray">Gray</label>
+            <label for="fx-xray">Xray</label>
+            <label for="fx-invert">Invert</label>
+            <label for="fx-fliph">FlipH</label>
+            <label for="fx-flipv">FlipV</label>
+            <label for="fx-glow">Glow</label>
+            <label for="fx-shadow">Shadow</label>
+            <label for="fx-bold-shadow">Bold Shadow</label>
+            <label for="fx-dropshadow">DropShadow</label>
+            <label for="fx-blur">Blur</label>
+            <label for="fx-wave">Wave</label>
+            <label for="fx-mask">Mask</label>
+            <label for="fx-alpha">Alpha</label>
+        </div>
+    </main>
+</body>
+</html>
