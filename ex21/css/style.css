@@ -1,0 +1,231 @@
+:root {
+    --red: #C62828;
+    --red-dark: #8E0000;
+    --yellow: #FFE082;
+    --page-bg: #f3f4f6;
+    --card-bg: #FFFFFF;
+    --border: #e5e7eb;
+    --text: #1f2937;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Khung lưới 4 vùng bằng CSS Grid Areas */
+.khung-4-vung {
+    display: grid;
+    grid-template-columns: 200px 1fr 160px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "banner banner banner"
+        "menu main qc";
+    width: 100%;
+    max-width: 1140px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--card-bg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Vùng 1: Banner trên cùng */
+.banner {
+    grid-area: banner;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--red) url("../images/banner-bg.jpg") center / cover no-repeat;
+    color: #FFFFFF;
+}
+
+.banner .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: block;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Vùng 2: Menu dọc bên trái */
+.menu-doc {
+    grid-area: menu;
+    background: linear-gradient(180deg, var(--red), var(--red-dark));
+}
+
+.menu-doc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-doc a {
+    display: block;
+    padding: 12px 16px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.menu-doc a:hover,
+.menu-doc a:focus-visible {
+    background: rgba(255, 255, 255, 0.16);
+    outline: none;
+}
+
+/* Vùng 3: Nội dung chính ở giữa */
+main {
+    grid-area: main;
+    background: var(--card-bg);
+    padding: 20px 24px;
+}
+
+main h2 {
+    margin: 0 0 12px;
+    color: var(--red);
+    font-size: 19px;
+}
+
+.hop-vang {
+    padding: 10px 16px;
+    background: var(--yellow);
+    border-radius: 6px;
+}
+
+.hop-vang ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding-left: 16px;
+}
+
+.hop-vang a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hop-vang a:hover,
+.hop-vang a:focus-visible {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+.khung-nd {
+    margin-top: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+}
+
+.khung-nd p {
+    margin: 0 0 12px;
+}
+
+.khung-nd p:last-child {
+    margin-bottom: 0;
+}
+
+.noi-dung-mau {
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+/* Chuyển đổi nội dung theo liên kết neo mà không cần JavaScript */
+.tab-nd {
+    display: none;
+}
+
+.tab-nd.mac-dinh,
+.tab-nd:target {
+    display: block;
+}
+
+main:has(.tab-nd:not(.mac-dinh):target) .tab-nd.mac-dinh {
+    display: none;
+}
+
+/* Vùng 4: Quảng cáo bên phải */
+.quang-cao {
+    grid-area: qc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 12px;
+    border-left: 1px solid var(--border);
+    background: var(--card-bg);
+}
+
+.quang-cao img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+/* Gộp về 1 cột trên thiết bị di động */
+@media (max-width: 768px) {
+    .khung-4-vung {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+
+    .banner {
+        padding: 12px 16px;
+    }
+
+    .banner h1 {
+        font-size: 18px;
+    }
+
+    .menu-doc ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .menu-doc li {
+        flex: 1 1 50%;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .quang-cao {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .quang-cao img {
+        max-width: 160px;
+    }
+}
