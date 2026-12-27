@@ -1,0 +1,196 @@
+:root {
+    --page-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --tag-bg: #eef2ff;
+    --tag-text: #4338ca;
+    --heading: #1e293b;
+    --text: #475569;
+    --muted: #64748b;
+    --btn-bg: #f1f5f9;
+    --btn-hover: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 44px 16px;
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--heading);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.pricing-section {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.section-header {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+.section-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: var(--heading);
+}
+
+.section-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Lưới 3 gói: 3 cột đều nhau, chiều cao căng bằng nhau */
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Thẻ gói chuẩn */
+.plan {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+/* Thẻ gói nổi bật ở giữa (Pro) */
+.plan.hot {
+    border: 2px solid var(--primary);
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.22);
+}
+
+.plan.hot:hover {
+    transform: translateY(-14px);
+    box-shadow: 0 22px 46px rgba(79, 70, 229, 0.28);
+}
+
+/* Nhãn gói (Badge) */
+.tag {
+    display: inline-block;
+    align-self: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.plan h2 {
+    margin: 14px 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--heading);
+}
+
+/* Mức giá lớn */
+.price {
+    margin: 4px 0 18px;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--heading);
+    line-height: 1.2;
+}
+
+.price span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* Danh sách quyền lợi giãn đều để các nút thẳng hàng ở đáy */
+.features {
+    flex: 1;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+    color: var(--text);
+}
+
+.features li {
+    padding: 6px 0;
+}
+
+/* Nút hành động */
+.btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--btn-bg);
+    color: var(--heading);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+}
+
+.plan.hot .btn {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.plan.hot .btn:hover {
+    background: var(--primary-hover);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Màn hình hẹp (<= 768px): 1 cột và bỏ translateY của gói Pro */
+@media (max-width: 768px) {
+    body {
+        padding: 28px 14px;
+    }
+
+    .section-header {
+        margin-bottom: 24px;
+    }
+
+    .section-header h1 {
+        font-size: 24px;
+    }
+
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .plan:hover,
+    .plan.hot,
+    .plan.hot:hover {
+        transform: none;
+    }
+}
