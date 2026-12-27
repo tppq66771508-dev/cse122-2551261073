@@ -1,0 +1,112 @@
+:root {
+    --page-bg: #f8fafc;
+    --title: #0f172a;
+    --muted: #64748b;
+    --shadow: rgba(15, 23, 42, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 36px 16px;
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--title);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.thu-vien {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.thu-vien header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.thu-vien h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    color: var(--title);
+}
+
+.thu-vien header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Lưới 6 ô ảnh: 3 cột, gap 16px */
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* Ô chứa ảnh: bo góc 12px, bắt buộc overflow: hidden */
+.o-anh {
+    position: relative;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px var(--shadow);
+    cursor: pointer;
+}
+
+.o-anh:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Ảnh danh thắng: cao 180px, phóng to mượt khi hover */
+.o-anh img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 0.4s ease;
+}
+
+.o-anh:hover img,
+.o-anh:focus-visible img {
+    transform: scale(1.12);
+}
+
+/* Lớp phủ gradient đen mờ ở đáy ảnh */
+.lop-phu {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 24px 14px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    .luoi-anh {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .thu-vien h1 {
+        font-size: 22px;
+    }
+
+    .luoi-anh {
+        grid-template-columns: 1fr;
+    }
+}
